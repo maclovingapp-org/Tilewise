@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Tilewise is not sandboxed (the Accessibility API it moves windows with is unavailable in the sandbox)
+  and runs with the Hardened Runtime. It needs no entitlements and no hardened-runtime exceptions.
+-->
+<plist version="1.0">
+<dict/>
+</plist>

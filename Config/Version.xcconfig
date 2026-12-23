@@ -1,0 +1,10 @@
+// Tilewise version and update settings.
+
+// User-visible version (CFBundleShortVersionString). Changed only when releasing.
+MARKETING_VERSION = 2.0.0
+// Build number (CFBundleVersion). Release builds get theirs from Macloving; it is never shown.
+CURRENT_PROJECT_VERSION = 1
+
+// Sparkle: MaclovingKit sets the feed (https://macloving.app/api/v1/apps/tilewise/appcast.xml).
+// The EdDSA public key is SUPublicEDKey in Resources/Info.plist; the private key is in the login keychain
+// (generate_keys --account tilewise). Never change it once a copy has shipped.

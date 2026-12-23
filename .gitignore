@@ -1,0 +1,11 @@
+.build/
+build/
+dist/
+DerivedData/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+*.p12
+sparkle_private_key*
+graphify-out/
