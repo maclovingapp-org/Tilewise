@@ -16,7 +16,7 @@ final class SettingsStore {
         var message: String {
             switch self {
             case let .damaged(reason, aside):
-                aside == nil ? reason : reason + " The damaged file was kept next to it."
+                reason + (aside == nil ? " Changes you make now aren’t saved, so the file stays as it is." : " The damaged file was kept next to it.")
             case let .newerVersion(v):
                 "These settings were saved by a newer Tilewise (format \(v)). Changes you make now aren’t saved, so the newer settings stay intact."
             case let .saveFailed(message):
@@ -49,6 +49,8 @@ final class SettingsStore {
         case let .damaged(reason, aside):
             settings = TilewiseSettings()
             problem = .damaged(reason: reason, setAsideAt: aside)
+            // The file couldn't be moved out of the way, so saving would write over it.
+            readOnly = aside == nil
             Log.settings.error("Settings file damaged; set aside: \(aside != nil, privacy: .public)")
         case let .newerVersion(v):
             settings = TilewiseSettings()

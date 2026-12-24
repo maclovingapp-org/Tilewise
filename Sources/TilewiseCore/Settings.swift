@@ -182,7 +182,7 @@ public struct SettingsFile: Sendable {
         guard fm.fileExists(atPath: url.path) else { return .missing }
         let data: Data
         do { data = try Data(contentsOf: url) } catch {
-            return .damaged(reason: "Tilewise couldn’t read its settings file.", setAsideAt: nil)
+            return .damaged(reason: "Tilewise couldn’t read its settings file, so it started with default settings.", setAsideAt: setAside(now: now))
         }
         if let header = try? JSONDecoder().decode(Header.self, from: data),
            header.format == Self.format, let version = header.version, version > Self.currentVersion {

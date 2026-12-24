@@ -62,7 +62,7 @@ final class AppRuleObserver {
         return rules
     }
 
-    private func watchIfNeeded(_ app: NSRunningApplication) {
+    private func watchIfNeeded(_ app: NSRunningApplication, attempt: Int = 1) {
         guard let bundleID = app.bundleIdentifier, zoneRules[bundleID] != nil,
               watches[app.processIdentifier] == nil, app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         let pid = app.processIdentifier
@@ -78,7 +78,18 @@ final class AppRuleObserver {
         AXUIElementSetMessagingTimeout(appElement, AXWindow.messagingTimeout)
         let status = AXObserverAddNotification(observer, appElement, kAXWindowCreatedNotification as CFString,
                                                Unmanaged.passUnretained(self).toOpaque())
-        guard status == .success else { return }
+        guard status == .success else {
+            // An app that is still starting often can't answer yet: ask again a few times, then leave it.
+            if status == .cannotComplete, attempt < 6 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                    MainActor.assumeIsolated {
+                        guard let self, self.isRunning, !app.isTerminated else { return }
+                        self.watchIfNeeded(app, attempt: attempt + 1)
+                    }
+                }
+            }
+            return
+        }
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .defaultMode)
         watches[pid] = Watch(observer: observer, app: appElement)
         Log.engine.info("Watching new windows of \(bundleID, privacy: .public)")

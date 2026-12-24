@@ -55,8 +55,9 @@ final class AppModel {
     var editedDisplayID: String?
     /// The zone selected in the editor.
     var selectedZoneID: UUID?
-    var isRecordingShortcut = false {
-        didSet { isRecordingShortcut ? hotKeys.suspend() : hotKeys.resume() }
+    /// The shortcut being recorded. Tilewise's shortcuts are off in every app while there is one.
+    var recordingShortcut: TileTarget? {
+        didSet { recordingShortcut != nil ? hotKeys.suspend() : hotKeys.resume() }
     }
 
     /// System shortcuts, read when the shortcuts list is shown (for conflict messages).

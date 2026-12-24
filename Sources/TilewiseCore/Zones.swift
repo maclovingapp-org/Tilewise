@@ -87,6 +87,18 @@ public struct DisplayLayout: Codable, Equatable, Sendable, Identifiable {
         self.zones = zones
     }
 
+    private enum CodingKeys: String, CodingKey { case displayID, displayName, columns, rows, zones }
+
+    /// A file can hold anything, so the grid and every zone are brought back into range: a grid of 0 columns would
+    /// otherwise divide by zero.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(displayID: try c.decode(String.self, forKey: .displayID), displayName: try c.decode(String.self, forKey: .displayName),
+                  columns: try c.decode(Int.self, forKey: .columns), rows: try c.decode(Int.self, forKey: .rows),
+                  zones: try c.decode([Zone].self, forKey: .zones))
+        for index in zones.indices { zones[index].setCells(zones[index].cells.clamped(columns: columns, rows: rows)) }
+    }
+
     /// A zone's area as fractions of the usable screen, origin top left.
     public func unitRect(for cells: GridRect) -> CGRect {
         CGRect(x: CGFloat(cells.column) / CGFloat(columns),

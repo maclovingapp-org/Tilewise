@@ -283,7 +283,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					8E752C38C337BE57CB6929EC = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -298,7 +297,7 @@
 			mainGroup = F2A4C30090DC7341C2387FC3;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A3672E92E4208BA39DE930DB /* XCRemoteSwiftPackageReference "macloving-kit" */,
+				FD0BDFBFEF58841B0577A35F /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 				A1CA4C2A07B6FEA031584691 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -529,7 +528,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		A3672E92E4208BA39DE930DB /* XCRemoteSwiftPackageReference "macloving-kit" */ = {
+		FD0BDFBFEF58841B0577A35F /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -542,7 +541,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		1F3F3CB382B2B23474CA3680 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A3672E92E4208BA39DE930DB /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = FD0BDFBFEF58841B0577A35F /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
 		};
 		942523CC13BB5C42066D5404 /* TilewiseCore */ = {
@@ -551,7 +550,7 @@
 		};
 		F1DD83CAC93E02999B270FC3 /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A3672E92E4208BA39DE930DB /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = FD0BDFBFEF58841B0577A35F /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 /* End XCSwiftPackageProductDependency section */

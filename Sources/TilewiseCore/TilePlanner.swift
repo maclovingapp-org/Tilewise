@@ -41,7 +41,7 @@ public enum TilePlanner {
             case .restore:
                 guard let restoreFrame else { return .nothing("Nothing to restore") }
                 let display = displays.display(for: restoreFrame) ?? current
-                return .move(Plan(frame: restoreFrame, display: display, step: 0))
+                return .move(Plan(frame: reachable(restoreFrame, on: displays, nearest: display), display: display, step: 0))
             case .center:
                 return .move(Plan(frame: LayoutEngine.centered(size: window.size, in: current.visibleFrame, gaps: gaps),
                                   display: current, step: 0))
@@ -68,6 +68,17 @@ public enum TilePlanner {
                 return .move(Plan(frame: frame, display: current, step: s))
             }
         }
+    }
+
+    /// `frame` when enough of its title bar is on a connected display to grab it, otherwise the frame moved onto
+    /// `nearest`: the display the window came from may be unplugged by now.
+    static func reachable(_ frame: CGRect, on displays: DisplayArrangement, nearest: DisplayInfo) -> CGRect {
+        let titleBar = CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: min(28, frame.height))
+        let canGrab = displays.displays.contains { display in
+            let shown = display.frame.intersection(titleBar)
+            return !shown.isNull && shown.width >= min(60, frame.width) && shown.height >= min(12, frame.height)
+        }
+        return canGrab ? frame : LayoutEngine.fit(frame, in: nearest.visibleFrame).roundedToPoints
     }
 
     /// The preview frame for a drag: the edge action or zone under the pointer, on the display under it.

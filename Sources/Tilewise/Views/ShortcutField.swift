@@ -55,6 +55,10 @@ struct ShortcutField: View {
             }
         }
         .onDisappear { stop() }
+        // Recording turns every Tilewise shortcut off, so it ends when the person goes elsewhere: to another app,
+        // another window or another field.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in stop() }
+        .onChange(of: model.recordingShortcut) { _, now in if now != target { stop() } }
     }
 
     private var field: some View {
@@ -82,7 +86,7 @@ struct ShortcutField: View {
     private func start() {
         refusal = nil
         recording = true
-        model.isRecordingShortcut = true
+        model.recordingShortcut = target
         monitor.start { event in handle(event) }
     }
 
@@ -90,7 +94,7 @@ struct ShortcutField: View {
         guard recording else { return }
         recording = false
         monitor.stop()
-        model.isRecordingShortcut = false
+        if model.recordingShortcut == target { model.recordingShortcut = nil }
     }
 
     /// Returns true when the key press was used.

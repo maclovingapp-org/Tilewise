@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 — 2026-12-24
+
+- Restoring a window no longer puts it on a display that's unplugged.
+- Your shortcuts keep working if you leave the window while recording a new one.
+- "Always open in a zone" keeps trying while an app starts.
+- Settings that can't be read are no longer overwritten.
+
 ## 2.0.0 — 2026-11-21
 
 - A new look that matches macOS: a sidebar with your sections and displays, native controls and your accent colour

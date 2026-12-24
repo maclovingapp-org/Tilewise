@@ -13,9 +13,6 @@ packages:
   TilewisePackage:
     path: .
     group: Packages
-  # Local checkout of MaclovingKit (tag 0.6.0). The GitHub URL
-  # (https://github.com/maclovingapp-org/macloving-kit, from 0.6.0) is not readable by this Mac's git account;
-  # switch back to it when it is (OWNER-TODO.md).
   MaclovingKit:
     url: https://github.com/maclovingapp-org/macloving-kit
     from: 1.0.0
